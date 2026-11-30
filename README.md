@@ -43,6 +43,25 @@ MewHelp 是一条「用户消息进 → 回答出」的消息流水线：
 
 > 复刻自小林coding《MewHelp 智能客服项目》的公开架构思路，具体实现为独立设计。
 
+## 部署形态：Go 网关 + Python AI 服务（可选）
+
+项目提供两种跑法：
+
+1. **纯 Python（默认）**：`uvicorn` 直接监听 8000，行为与之前完全一致；
+2. **Go 网关 + Python**：Go 监听 8000，接管 `health / 认证 / 订单 / 静态页`，其余路由反向代理到 Python（8001）。
+
+```
+浏览器 → Go 网关 :8000 ──(本地)── health / users / orders / static
+                     └──(代理)── /chat /rag /ops /feedback /trace /docs → Python :8001
+```
+
+要点：
+
+- 网关验签后透传 `X-User-Id`；Python 需 `TRUST_USER_ID_HEADER=true` 才信任这个头；
+- **Python 只监听内网**，不能把 8001 暴露到公网（否则 `X-User-Id` 可被伪造）；
+- 表结构仍由 Python 的 Alembic 管理，Go 只读写它负责的表；
+- 详细路由归属、启动与验证命令见 `gateway/README.md`。
+
 ## 本地开发
 
 前置：Docker Desktop、[uv](https://docs.astral.sh/uv/)（`pip install uv`）。

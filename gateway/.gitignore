@@ -1,0 +1,9 @@
+# Go 构建产物
+gateway.exe
+*.exe
+
+# 本地日志
+*.log
+
+# 本地配置
+.env
