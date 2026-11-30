@@ -11,8 +11,10 @@
 | `POST /users/register`、`POST /users/login` | Go |
 | `GET /users/me` | Go（需登录） |
 | `GET /orders`、`GET /orders/:id` | Go（需登录 + 归属校验） |
+| `POST /feedback` | Go（需登录；点踩写问题池） |
+| `GET /trace/recent`、`GET /trace/:id` | Go（读 audit_logs） |
 | `GET /static/*`、`GET /` | Go（托管前端） |
-| `/chat/*`、`/rag/*`、`/ops/*`、`/feedback`、`/trace/*`、`/docs` | 反向代理给 Python |
+| `/chat/*`、`/rag/*`、`/ops/*`、`/docs` | 反向代理给 Python |
 
 ## 认证透传
 
@@ -66,8 +68,8 @@ curl.exe -N -s -X POST "http://127.0.0.1:8000/chat/stream" `
 
 ## 实测结果
 
-- 网关本地：health、表单登录、`/users/me`、订单 200 / 越权 403
-- 代理：`/docs`、`/trace/recent`、`/ops/questions` 均 200
+- 网关本地：health、表单登录、`/users/me`、订单 200 / 越权 403、`/feedback`、`/trace/*`
+- 代理：`/docs`、`/ops/questions` 均 200
 - SSE：经网关仍逐字输出
 - Python：接 `X-User-Id` 直连 200
 

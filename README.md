@@ -51,8 +51,8 @@ MewHelp 是一条「用户消息进 → 回答出」的消息流水线：
 2. **Go 网关 + Python**：Go 监听 8000，接管 `health / 认证 / 订单 / 静态页`，其余路由反向代理到 Python（8001）。
 
 ```
-浏览器 → Go 网关 :8000 ──(本地)── health / users / orders / static
-                     └──(代理)── /chat /rag /ops /feedback /trace /docs → Python :8001
+浏览器 → Go 网关 :8000 ──(本地)── health / users / orders / feedback / trace / static
+                     └──(代理)── /chat /rag /ops /docs → Python :8001
 ```
 
 要点：

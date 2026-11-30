@@ -9,8 +9,10 @@ import (
 
 	"mewhelp-gateway/internal/auth"
 	"mewhelp-gateway/internal/config"
+	"mewhelp-gateway/internal/feedback"
 	"mewhelp-gateway/internal/order"
 	"mewhelp-gateway/internal/proxy"
+	"mewhelp-gateway/internal/trace"
 )
 
 func main() {
@@ -51,6 +53,13 @@ func main() {
 	oh := order.New(gdb)
 	authed.GET("/orders", oh.List)
 	authed.GET("/orders/:id", oh.Get)
+
+	fh := feedback.New(gdb)
+	authed.POST("/feedback", fh.Create)
+
+	// trace 公开（和 Python 一致）；用同一个参数路由兼容 /trace/recent
+	th := trace.New(gdb)
+	r.GET("/trace/:id", th.Get)
 
 	// ===== 其余全部转发给 Python（/chat /rag /ops /feedback /trace /docs ...）=====
 	r.NoRoute(proxy.Handler(rp))
