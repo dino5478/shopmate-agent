@@ -26,6 +26,7 @@ ShopMate 是一条「用户消息进 → 回答出」的消息流水线：
 | 嵌入 / 重排 | BGE-M3 / BGE-Reranker-v2-m3 |
 | 向量库 | Milvus（稠密 + BM25 稀疏） |
 | 编排 | LangGraph |
+| 网关 | Go + Gin（鉴权/订单/feedback/trace + 反向代理） |
 | 数据库 | MySQL 8 + Redis 7 |
 | 可观测 | Langfuse（云版，未配置则本地降级） |
 | 微调 | RoBERTa-wwm-ext 意图分类器（可切换） |
@@ -274,6 +275,7 @@ migrations/            # Alembic 迁移
 scripts/               # seed / build_index / eval_retrieval / gen+train+eval intent / demo
 static/                # index / chat / ops / trace 页面
 data/                  # 知识库文档 / 评测集 / 微调数据
+gateway/               # Go 网关（Gin）：鉴权/订单/feedback/trace + 反向代理
 tests/                 # pytest（69 个用例，外部依赖多为 mock）
 docker-compose.yml     # MySQL + Redis(redis-stack) + Milvus(etcd + SeaweedFS)
 ```
