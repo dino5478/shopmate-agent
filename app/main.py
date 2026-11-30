@@ -19,7 +19,7 @@ logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
 )
-logger = logging.getLogger("mewhelp")
+logger = logging.getLogger("shopmate")
 
 app = FastAPI(title=settings.APP_NAME, version=settings.APP_VERSION)
 

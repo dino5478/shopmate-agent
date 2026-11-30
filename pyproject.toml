@@ -1,5 +1,5 @@
 [project]
-name = "mewhelp-agent"
+name = "shopmate-agent"
 version = "0.1.0"
 description = "E-commerce AI customer service agent (intent routing + hybrid RAG + Workflow/Agent orchestration)"
 readme = "README.md"

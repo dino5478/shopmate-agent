@@ -6,7 +6,7 @@ import redis
 
 from app.core.config import settings
 
-logger = logging.getLogger("mewhelp")
+logger = logging.getLogger("shopmate")
 
 _client: redis.Redis | None = None
 

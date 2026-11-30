@@ -5,7 +5,7 @@ import logging
 from fastapi import Request
 from fastapi.responses import JSONResponse
 
-logger = logging.getLogger("mewhelp")
+logger = logging.getLogger("shopmate")
 
 
 class AppException(Exception):

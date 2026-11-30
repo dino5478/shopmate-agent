@@ -4,7 +4,7 @@ import pytest
 
 from app.services import milvus_store
 
-TEST_COLLECTION = "mewhelp_test_kb"
+TEST_COLLECTION = "shopmate_test_kb"
 
 
 def _milvus_available() -> bool:

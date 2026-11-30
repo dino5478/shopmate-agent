@@ -7,12 +7,12 @@ import (
 	"gorm.io/driver/mysql"
 	"gorm.io/gorm"
 
-	"mewhelp-gateway/internal/auth"
-	"mewhelp-gateway/internal/config"
-	"mewhelp-gateway/internal/feedback"
-	"mewhelp-gateway/internal/order"
-	"mewhelp-gateway/internal/proxy"
-	"mewhelp-gateway/internal/trace"
+	"shopmate-gateway/internal/auth"
+	"shopmate-gateway/internal/config"
+	"shopmate-gateway/internal/feedback"
+	"shopmate-gateway/internal/order"
+	"shopmate-gateway/internal/proxy"
+	"shopmate-gateway/internal/trace"
 )
 
 func main() {
@@ -36,7 +36,7 @@ func main() {
 
 	// ===== Go 自己处理的基础接口 =====
 	r.GET("/health", func(c *gin.Context) {
-		c.JSON(200, gin.H{"status": "ok", "gateway": "mewhelp-go"})
+		c.JSON(200, gin.H{"status": "ok", "gateway": "shopmate-go"})
 	})
 	r.POST("/users/register", ah.Register)
 	r.POST("/users/login", ah.Login)
@@ -64,7 +64,7 @@ func main() {
 	// ===== 其余全部转发给 Python（/chat /rag /ops /feedback /trace /docs ...）=====
 	r.NoRoute(proxy.Handler(rp))
 
-	log.Printf("mewhelp-go gateway listening on :%s -> python %s", cfg.AppPort, cfg.PythonUpstream)
+	log.Printf("shopmate-go gateway listening on :%s -> python %s", cfg.AppPort, cfg.PythonUpstream)
 	if err := r.Run(":" + cfg.AppPort); err != nil {
 		log.Fatalf("启动失败: %v", err)
 	}

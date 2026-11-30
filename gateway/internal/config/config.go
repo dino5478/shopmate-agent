@@ -37,7 +37,7 @@ func Load() Config {
 		cfg.MySQLDSN = dsn
 	} else {
 		cfg.MySQLDSN = mustConvertDSN(getenv("DATABASE_URL",
-			"mysql+pymysql://mewhelp:mewhelp_pass@127.0.0.1:3308/mewhelp_dev?charset=utf8mb4"))
+			"mysql+pymysql://shopmate:shopmate_pass@127.0.0.1:3308/shopmate_dev?charset=utf8mb4"))
 	}
 	return cfg
 }

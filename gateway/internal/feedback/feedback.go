@@ -7,7 +7,7 @@ import (
 	"gorm.io/datatypes"
 	"gorm.io/gorm"
 
-	"mewhelp-gateway/internal/models"
+	"shopmate-gateway/internal/models"
 )
 
 type Handler struct {

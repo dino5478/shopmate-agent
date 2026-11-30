@@ -1234,7 +1234,7 @@ wheels = [
 ]
 
 [[package]]
-name = "mewhelp-agent"
+name = "shopmate-agent"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [

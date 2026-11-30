@@ -1,4 +1,4 @@
-# MewHelp Go Gateway
+# ShopMate Go Gateway
 
 > 把“服务层”用 Go 接管，AI 能力继续留在 Python。
 > 对外只暴露 Go（8000），Python 退到内网（8001）。
@@ -47,7 +47,7 @@ docker compose exec app uv run python scripts/build_index.py
 
 ```powershell
 # 0) 起基础设施
-cd D:\实习\mewhelp-agent
+cd <仓库根目录>
 docker compose up -d mysql redis etcd seaweedfs milvus
 
 # 1) 启动 Python（8001，信任网关头）
@@ -55,7 +55,7 @@ $env:TRUST_USER_ID_HEADER = "true"
 python -m uv run uvicorn app.main:app --host 127.0.0.1 --port 8001
 
 # 2) 另开一个终端，启动 Go 网关（8000）
-cd D:\实习\mewhelp-agent\gateway
+cd <仓库根目录>\gateway
 go build -o gateway.exe ./cmd/server
 .\gateway.exe
 ```

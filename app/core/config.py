@@ -7,13 +7,13 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
     # ===== 应用 =====
-    APP_NAME: str = "mewhelp-agent"
+    APP_NAME: str = "shopmate-agent"
     APP_VERSION: str = "1.0.0"
     DEBUG: bool = True
 
     # ===== 数据库 =====
     DATABASE_URL: str = (
-        "mysql+pymysql://mewhelp:mewhelp_pass@127.0.0.1:3308/mewhelp_dev?charset=utf8mb4"
+        "mysql+pymysql://shopmate:shopmate_pass@127.0.0.1:3308/shopmate_dev?charset=utf8mb4"
     )
 
     # ===== Redis =====
@@ -45,7 +45,7 @@ class Settings(BaseSettings):
     # ===== Milvus =====
     MILVUS_HOST: str = "127.0.0.1"
     MILVUS_PORT: int = 19530
-    MILVUS_COLLECTION: str = "mewhelp_kb"
+    MILVUS_COLLECTION: str = "shopmate_kb"
 
     # ===== RAG 行为参数 =====
     RAG_TOP_K: int = 5

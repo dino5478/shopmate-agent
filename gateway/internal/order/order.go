@@ -6,7 +6,7 @@ import (
 	"github.com/gin-gonic/gin"
 	"gorm.io/gorm"
 
-	"mewhelp-gateway/internal/models"
+	"shopmate-gateway/internal/models"
 )
 
 type Handler struct {

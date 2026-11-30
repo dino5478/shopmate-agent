@@ -1,4 +1,4 @@
-module mewhelp-gateway
+module shopmate-gateway
 
 go 1.26.0
 

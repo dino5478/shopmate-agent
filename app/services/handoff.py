@@ -9,7 +9,7 @@ import logging
 from app.database import SessionLocal
 from app.models import QuestionPool
 
-logger = logging.getLogger("mewhelp")
+logger = logging.getLogger("shopmate")
 
 
 def record_question(

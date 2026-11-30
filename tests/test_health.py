@@ -10,4 +10,4 @@ def test_health() -> None:
     assert resp.status_code == 200
     data = resp.json()
     assert data["status"] == "ok"
-    assert data["app"] == "mewhelp-agent"
+    assert data["app"] == "shopmate-agent"

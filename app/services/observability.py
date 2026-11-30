@@ -15,7 +15,7 @@ from app.core.config import settings
 from app.database import SessionLocal
 from app.models import AuditLog
 
-logger = logging.getLogger("mewhelp")
+logger = logging.getLogger("shopmate")
 
 _langfuse_handler = None
 _langfuse_inited = False

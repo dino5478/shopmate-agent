@@ -11,8 +11,8 @@ import (
 	"golang.org/x/crypto/bcrypt"
 	"gorm.io/gorm"
 
-	"mewhelp-gateway/internal/config"
-	"mewhelp-gateway/internal/models"
+	"shopmate-gateway/internal/config"
+	"shopmate-gateway/internal/models"
 )
 
 type Handler struct {
