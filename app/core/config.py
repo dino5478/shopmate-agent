@@ -23,6 +23,8 @@ class Settings(BaseSettings):
     SECRET_KEY: str = "please-generate-a-random-secret-at-least-32-bytes"
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
+    # 网关模式：Go 网关已验签并透传 X-User-Id；单独跑 Python 时保持 False
+    TRUST_USER_ID_HEADER: bool = False
 
     # ===== 大模型 =====
     LLM_API_KEY: str = ""
