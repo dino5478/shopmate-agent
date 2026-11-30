@@ -1,8 +1,58 @@
-# 一键起开发环境的基础设施：MySQL + Redis + Milvus(etcd+minio+milvus)
-# 应用本身开发时用 uvicorn 本地跑；部署时可用 Dockerfile 构建镜像。
+# 一键起完整环境：Go 网关 + Python AI 服务 + MySQL + Redis + Milvus(etcd + SeaweedFS)
+# 对外只暴露 Go 网关 8000；Python 只在 compose 内网 8001。
 # 端口特意避开 first_api 占用的 3307 / 6379。
 
 services:
+  # ===== Go 网关（对外入口）=====
+  gateway:
+    build: ./gateway
+    ports:
+      - "8000:8000"
+    environment:
+      GATEWAY_PORT: "8000"
+      PYTHON_UPSTREAM: http://app:8001
+      STATIC_DIR: /static
+      DATABASE_URL: mysql+pymysql://mewhelp:mewhelp_pass@mysql:3306/mewhelp_dev?charset=utf8mb4
+      SECRET_KEY: ${SECRET_KEY:-docker-dev-secret-change-me}
+      ACCESS_TOKEN_EXPIRE_MINUTES: "30"
+    volumes:
+      - ./static:/static:ro
+    depends_on:
+      - app
+
+  # ===== Python AI 服务（只在内网）=====
+  app:
+    build: .
+    environment:
+      DATABASE_URL: mysql+pymysql://mewhelp:mewhelp_pass@mysql:3306/mewhelp_dev?charset=utf8mb4
+      REDIS_URL: redis://redis:6379/0
+      SECRET_KEY: ${SECRET_KEY:-docker-dev-secret-change-me}
+      ACCESS_TOKEN_EXPIRE_MINUTES: "30"
+      # 网关已验签，Python 信任 X-User-Id；所以 Python 不能对外暴露
+      TRUST_USER_ID_HEADER: "true"
+      MILVUS_HOST: milvus
+      MILVUS_PORT: "19530"
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://api.deepseek.com}
+      LLM_MODEL: ${LLM_MODEL:-deepseek-chat}
+      EMBEDDING_API_KEY: ${EMBEDDING_API_KEY:-}
+      EMBEDDING_BASE_URL: ${EMBEDDING_BASE_URL:-https://api.siliconflow.cn/v1}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-BAAI/bge-m3}
+      RERANK_API_KEY: ${RERANK_API_KEY:-}
+      RERANK_BASE_URL: ${RERANK_BASE_URL:-https://api.siliconflow.cn/v1}
+      RERANK_MODEL: ${RERANK_MODEL:-BAAI/bge-reranker-v2-m3}
+      LANGFUSE_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:-}
+      LANGFUSE_SECRET_KEY: ${LANGFUSE_SECRET_KEY:-}
+      LANGFUSE_HOST: ${LANGFUSE_HOST:-https://cloud.langfuse.com}
+    command: ["uv", "run", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8001"]
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_started
+      milvus:
+        condition: service_started
+
   mysql:
     image: mysql:8.0
     environment:

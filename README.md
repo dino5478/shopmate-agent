@@ -47,8 +47,8 @@ MewHelp 是一条「用户消息进 → 回答出」的消息流水线：
 
 项目提供两种跑法：
 
-1. **纯 Python（默认）**：`uvicorn` 直接监听 8000，行为与之前完全一致；
-2. **Go 网关 + Python**：Go 监听 8000，接管 `health / 认证 / 订单 / 静态页`，其余路由反向代理到 Python（8001）。
+1. **纯 Python（本地开发）**：`uvicorn` 直接监听 8000；
+2. **Go 网关 + Python（compose 默认）**：Go 监听 8000，接管 `health / 认证 / 订单 / feedback / trace / 静态页`，其余反向代理到 Python（8001）。
 
 ```
 浏览器 → Go 网关 :8000 ──(本地)── health / users / orders / feedback / trace / static
@@ -62,28 +62,51 @@ MewHelp 是一条「用户消息进 → 回答出」的消息流水线：
 - 表结构仍由 Python 的 Alembic 管理，Go 只读写它负责的表；
 - 详细路由归属、启动与验证命令见 `gateway/README.md`。
 
-## 本地开发
+## 启动方式
 
-前置：Docker Desktop、[uv](https://docs.astral.sh/uv/)（`pip install uv`）。
+### 方式一：Docker Compose 一键启动（Go 网关 + Python + 基础设施）
+
+```powershell
+# 首次构建镜像
+docker compose up -d --build
+
+# 首次还需要建表 + 种子数据 + 检索索引
+docker compose exec app uv run alembic upgrade head
+docker compose exec app uv run python scripts/seed_data.py
+docker compose exec app uv run python scripts/build_index.py
+```
+
+打开 http://127.0.0.1:8000/ 。对外只有 Go 网关，Python 在 compose 内网。
+
+### 方式二：本地开发（只起基础设施）
 
 ```powershell
 # 1. 起基础设施（MySQL 3308 / Redis 6380 / Milvus 19530）
-docker compose up -d
+docker compose up -d mysql redis etcd seaweedfs milvus
 
-# 2. 装依赖（自动创建 .venv，使用 Python 3.12）
+# 2. 装依赖 + 配置
 uv sync
-
-# 3. 配置环境变量（填入大模型 / 嵌入的 Key）
 copy .env.example .env
 
-# 4. 建表 + 灌种子数据 + 建检索索引
+# 3. 建表 + 种子 + 索引
 uv run alembic upgrade head
 uv run python scripts/seed_data.py
 uv run python scripts/build_index.py
-
-# 5. 启动服务
-uv run uvicorn app.main:app --reload
 ```
+
+然后二选一：
+
+- **纯 Python**：`uv run uvicorn app.main:app --reload`（监听 8000）
+- **Go 网关 + Python**：Python 用 `--port 8001` 并设 `$env:TRUST_USER_ID_HEADER="true"`，再 `cd gateway` 跑 `go run ./cmd/server`（监听 8000）
+
+> 注意：`docker compose up -d` 现在会连 app/gateway 一起起；只想起基础设施时请显式列出服务名。
+
+> 拉不到 Docker Hub 镜像时（`registry-1.docker.io` 连接失败），可先用国内镜像源拉取再重命名：
+> ```powershell
+> docker pull docker.m.daocloud.io/library/python:3.12-slim
+> docker tag docker.m.daocloud.io/library/python:3.12-slim python:3.12-slim
+> # 同理：golang:1.26-alpine、alpine:3.20
+> ```
 
 打开导航首页：http://127.0.0.1:8000/ ，接口文档：http://127.0.0.1:8000/docs ，健康检查：http://127.0.0.1:8000/health
 

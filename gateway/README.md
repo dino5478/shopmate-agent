@@ -26,10 +26,29 @@
 
 ## 启动
 
+### 一键启动（Docker Compose）
+
 ```powershell
-# 0) 起基础设施（MySQL / Redis / Milvus）
+# 在仓库根目录
+docker compose up -d --build
+```
+
+镜像包含：Go 网关（8000）、Python（内网 8001）、MySQL、Redis、Milvus。
+
+首次还需要初始化数据：
+
+```powershell
+docker compose exec app uv run alembic upgrade head
+docker compose exec app uv run python scripts/seed_data.py
+docker compose exec app uv run python scripts/build_index.py
+```
+
+### 本地开发
+
+```powershell
+# 0) 起基础设施
 cd D:\实习\mewhelp-agent
-docker compose up -d
+docker compose up -d mysql redis etcd seaweedfs milvus
 
 # 1) 启动 Python（8001，信任网关头）
 $env:TRUST_USER_ID_HEADER = "true"
